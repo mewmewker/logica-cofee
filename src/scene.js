@@ -208,30 +208,18 @@ export function createScene(canvas, anchors) {
     frame(now);
     requestAnimationFrame(tick);
   }
-  const ready = new Promise((resolve, reject) => {
-    requestAnimationFrame(now => {
-      try {
-        frame(now);
-        resolve();
-      } catch (error) {
-        reject(error);
-      }
-    });
-  }).then(async () => {
-    renderer.initTexture(surfaceTexture('brewEspresso', drinks.brewEspresso.look));
-    const shaders = renderer.compileAsync(scene, camera);
-    const textures = async () => {
-      for (const [id, { look }] of Object.entries(drinks)) {
-        // Разнести подготовку текстур по кадрам, чтобы индикатор загрузки обновлялся.
-        await new Promise(resolve => requestAnimationFrame(resolve));
-        renderer.initTexture(look.glass ? glassTexture(look) : surfaceTexture(id, look));
-      }
-    };
-    await Promise.all([shaders, textures()]);
-  }).then(() => {
+  const ready = (async () => {
+    for (const [id, { look }] of Object.entries(drinks)) {
+      // Подготовка текстур не зависит от частоты кадров WebGL.
+      await new Promise(resolve => setTimeout(resolve, 0));
+      renderer.initTexture(look.glass ? glassTexture(look) : surfaceTexture(id, look));
+    }
+    const now = performance.now();
+    frame(now);
+    await renderer.compileAsync(scene, camera);
     warmed = true; slow = 0; last = performance.now();
     requestAnimationFrame(tick);
-  });
+  })();
   return {
     ready,
     onStep(fn) { onStep = fn; if (step >= 0) fn(step); },

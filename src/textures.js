@@ -22,6 +22,47 @@ function heart(g, x, y, s) {
   g.fill();
 }
 
+function spiralPoint(angle, pitch, startRadius) {
+  const radius = startRadius + angle * pitch + Math.sin(angle * 2.3) * .012;
+  return [Math.cos(angle) * radius, Math.sin(angle) * radius];
+}
+
+function latteSpiral(g) {
+  const point = angle => spiralPoint(angle, .047, .065);
+  const end = Math.PI * 5.2;
+  const trail = new Path2D();
+  for (const side of [1, -1]) {
+    for (let i = 0; i <= 330; i++) {
+      const progress = (side === 1 ? i : 330 - i) / 330;
+      const angle = progress * end;
+      const [x, y] = point(angle);
+      const width = Math.sin(progress * Math.PI) ** .65 * (.009 + .006 * Math.sin(angle * 2) ** 2);
+      trail.lineTo(x + Math.cos(angle) * width * side, y + Math.sin(angle) * width * side);
+    }
+  }
+  trail.closePath();
+  g.fillStyle = '#666';
+  g.fill(trail);
+
+  for (let angle = 2.3; angle < end - .27;) {
+    const [x, y] = point(angle);
+    const [nextX, nextY] = point(angle + .08);
+    const size = .049 + angle * .0024;
+    g.save();
+    g.translate(x, y);
+    g.rotate(Math.atan2(nextY - y, nextX - x) - Math.PI / 2);
+    g.scale(size, size);
+    const tint = g.createLinearGradient(0, -.85, 0, 2.1);
+    tint.addColorStop(0, '#232323');
+    tint.addColorStop(.58, '#151515');
+    tint.addColorStop(1, '#666');
+    g.fillStyle = tint;
+    g.fill(new Path2D('M -.23 -.34 C -.56 -1.02 -1.09 -.81 -1.02 -.15 C -.97 .48 -.54 1.05 -.22 1.67 Q -.09 1.92 .10 2.16 C -.07 1.21 .67 .65 .84 .07 C 1.06 -.65 .46 -.97 .12 -.54 Q -.10 -.30 -.19 .49 Q -.28 .07 -.23 -.34 Z'));
+    g.restore();
+    angle += .17 / Math.hypot(x, y);
+  }
+}
+
 // Маска молока: белое = молоко, чёрное = кофе.
 function milkMask(art, n) {
   const c = canvas(n), g = c.getContext('2d');
@@ -61,22 +102,20 @@ function milkMask(art, n) {
     g.fill(new Path2D('M 0 .55 C .43 .55 .71 .32 .72 -.13 C .94 .17 .66 .72 0 .72 C -.66 .72 -.94 .17 -.72 -.13 C -.71 .32 -.43 .55 0 .55 Z'));
     g.restore();
   }
-  if (art === 'espressoDot') {
+  if (art === 'latteSpiral') {
     g.fillStyle = W; g.fillRect(-1, -1, 2, 2);
-    g.fillStyle = K;
-    g.beginPath(); g.arc(0, 0, .105, 0, Math.PI * 2); g.fill();
+    latteSpiral(g);
   }
   if (art === 'mocha') {
     g.strokeStyle = W; g.lineWidth = .053;
     g.beginPath();
     for (let a = 0; a < Math.PI * 7; a += .05) {
-      const r = .035 + a * .032 + Math.sin(a * 2.3) * .012;
-      g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      g.lineTo(...spiralPoint(a, .032, .035));
     }
     g.stroke();
   }
   const o = canvas(n), q = o.getContext('2d');
-  q.filter = `blur(${n / (art === 'mocha' ? 270 : 420)}px)`; q.drawImage(c, 0, 0);
+  q.filter = `blur(${n / (art === 'mocha' || art === 'latteSpiral' ? 270 : 420)}px)`; q.drawImage(c, 0, 0);
   return q.getImageData(0, 0, n, n).data;
 }
 

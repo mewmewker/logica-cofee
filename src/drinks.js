@@ -8,7 +8,7 @@ export const drinks = {
   filter:     { look: { base: '#663117', edge: '#8e5126', art: 'clear', level: .9 } },
   cappuccino: { look: { base: '#a05d32', edge: '#75401f', art: 'heart', level: .93 } },
   flat:       { look: { base: '#cf9754', edge: '#ba7d3f', art: 'feather', level: .9 } },
-  latte:      { look: { base: '#784321', edge: '#9e693c', art: 'espressoDot', level: .93 } },
+  latte:      { look: { base: '#a65e32', edge: '#b77548', art: 'latteSpiral', level: .93 } },
   raf:        { look: { base: '#deba96', edge: '#d2a67f', art: 'silk', level: .93 } },
   cheeseRaf:  { look: { base: '#ebd4ad', edge: '#dfc497', art: 'silk', level: .93 } },
   halvaRaf:   { look: { base: '#c0a08a', edge: '#ac8974', art: 'silk', level: .93 } },
