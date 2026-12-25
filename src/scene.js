@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { makeCup, makeGlass, makeSteam, makeGround } from './models.js';
 import { drinks } from './drinks.js';
 import { createProcess, camera as shot, STEPS } from './process.js';
-import { surfaceTexture } from './textures.js';
+import { glassTexture, surfaceTexture } from './textures.js';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = t => t * t * (3 - 2 * t);
@@ -211,16 +211,27 @@ export function createScene(canvas, anchors) {
   const ready = new Promise((resolve, reject) => {
     requestAnimationFrame(now => {
       try {
-        tick(now);
+        frame(now);
         resolve();
       } catch (error) {
         reject(error);
       }
     });
-  }).then(() => {
+  }).then(async () => {
     renderer.initTexture(surfaceTexture('brewEspresso', drinks.brewEspresso.look));
-    return renderer.compileAsync(scene, camera);
-  }).finally(() => { warmed = true; slow = 0; last = performance.now(); });
+    const shaders = renderer.compileAsync(scene, camera);
+    const textures = async () => {
+      for (const [id, { look }] of Object.entries(drinks)) {
+        // Разнести подготовку текстур по кадрам, чтобы индикатор загрузки обновлялся.
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        renderer.initTexture(look.glass ? glassTexture(look) : surfaceTexture(id, look));
+      }
+    };
+    await Promise.all([shaders, textures()]);
+  }).then(() => {
+    warmed = true; slow = 0; last = performance.now();
+    requestAnimationFrame(tick);
+  });
   return {
     ready,
     onStep(fn) { onStep = fn; if (step >= 0) fn(step); },

@@ -167,7 +167,6 @@ play.addEventListener('click', e => {
   else scene.play();
 });
 loader.hidden = false;
-const hideLoader = setTimeout(() => { loader.hidden = true; }, 2400);
 
 async function startScene() {
   // Дать браузеру показать первый экран до инициализации WebGL.
@@ -178,7 +177,7 @@ async function startScene() {
     scene.pour(picked, pickedVolume);
     const steps = $$('[data-steps] li'), ticks = $$('[data-ticks] i');
     scene.onStep(n => { steps.forEach((s, i) => s.classList.toggle('on', i === n)); ticks.forEach((t, i) => t.classList.toggle('on', i <= n)); });
-    await Promise.race([scene.ready, new Promise(resolve => { deadline = setTimeout(resolve, 2200); })]);
+    await Promise.race([scene.ready, new Promise(resolve => { deadline = setTimeout(resolve, Math.max(0, 4000 - performance.now())); })]);
   } catch (e) {
     console.warn('3D недоступно, страница работает без сцены', e);
     scene = null;
@@ -188,7 +187,6 @@ async function startScene() {
     clearTimeout(deadline);
     const remaining = 2000 - performance.now();
     if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
-    clearTimeout(hideLoader);
     document.documentElement.classList.remove('scene-starting');
     loader.hidden = true;
     preparing = false;
