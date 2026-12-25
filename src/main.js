@@ -158,42 +158,43 @@ function status() {
 }
 status(); setInterval(status, 6e4);
 
-const play = $('[data-play]'), loader = $('[data-scene-loader]');
-let preparing = true, playRequested = false;
+const play = $('[data-play]');
 play.addEventListener('click', e => {
-  if (!preparing && !scene) return;
+  if (!scene) return;
   e.preventDefault();
-  if (preparing) playRequested = true;
-  else scene.play();
+  scene.play();
 });
-loader.hidden = false;
 
 async function startScene() {
-  // Дать браузеру показать первый экран до инициализации WebGL.
+  // Показать экран загрузки до инициализации WebGL.
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   let deadline;
+  const pageReady = Promise.allSettled([
+    document.fonts?.ready,
+    $('.hero__preview').decode(),
+  ]);
   try {
     scene = createScene($('#scene'), $$('[data-spot]'));
     scene.pour(picked, pickedVolume);
     const steps = $$('[data-steps] li'), ticks = $$('[data-ticks] i');
     scene.onStep(n => { steps.forEach((s, i) => s.classList.toggle('on', i === n)); ticks.forEach((t, i) => t.classList.toggle('on', i <= n)); });
-    await Promise.race([scene.ready, new Promise(resolve => { deadline = setTimeout(resolve, Math.max(0, 4000 - performance.now())); })]);
+    const sceneReady = scene.ready.catch(useStaticPage);
+    const timeout = new Promise(resolve => { deadline = setTimeout(resolve, 20000); });
+    await Promise.race([Promise.all([sceneReady, pageReady]), timeout]);
   } catch (e) {
-    console.warn('3D недоступно, страница работает без сцены', e);
-    scene = null;
-    $('#scene').remove();
-    document.documentElement.classList.add('flat');
+    useStaticPage(e);
   } finally {
     clearTimeout(deadline);
-    const remaining = 2000 - performance.now();
-    if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
     document.documentElement.classList.remove('scene-starting');
-    loader.hidden = true;
-    preparing = false;
-    if (playRequested) {
-      if (scene) scene.play();
-      else $(play.hash).scrollIntoView();
-    }
+    // Пока контент был скрыт, браузер мог пропустить переход по якорю.
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   }
+}
+function useStaticPage(e) {
+  console.warn('3D недоступно, страница работает без сцены', e);
+  scene = null;
+  $('#scene').remove();
+  document.documentElement.classList.remove('scene-ready');
+  document.documentElement.classList.add('flat');
 }
 startScene();

@@ -12,13 +12,18 @@
 <link rel="stylesheet" href="style.css">
 <script>
   document.documentElement.classList.add('scene-starting');
-  setTimeout(() => document.documentElement.classList.remove('scene-starting'), 4000);
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Логика","telephone":"+7-982-962-86-40","priceRange":"₽₽","currenciesAccepted":"RUB","address":{"@type":"PostalAddress","streetAddress":"улица Республики, 143 к2","addressLocality":"Тюмень","postalCode":"625026","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":57.14057,"longitude":65.565397},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"09:00","closes":"17:00"}],"sameAs":["https://t.me/coffeelogica_72","https://vk.ru/club232228771"]}
 </script>
 </head>
 <body>
+<div class="site-loader" role="status">
+  <img src="assets/logika-favicon.png" width="64" height="64" alt="">
+  <span>Готовим сайт</span>
+  <span class="site-loader__spinner" aria-hidden="true"></span>
+</div>
+<div class="site-content">
 <div class="backdrop" aria-hidden="true"></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 
@@ -44,10 +49,6 @@
     <h1><span class="word">Логика</span><span class="sr">, кофейня в Тюмени на улице Республики, 143</span></h1>
     <div class="spot hero__spot" data-spot data-drink="cappuccino" data-el="17" data-az="-24">
       <img class="hero__preview" src="assets/cappuccino-preview.webp" width="756" height="533" alt="" fetchpriority="high">
-      <div class="scene-loader" data-scene-loader role="status" hidden>
-        <span class="scene-loader__spinner" aria-hidden="true"></span>
-        Готовим 3D-сцену
-      </div>
     </div>
     <div class="hero__foot">
       <div class="hero__lead">
@@ -179,6 +180,7 @@
     </div>
   </div>
 </dialog>
-<script src="app.js"></script>
+</div>
+<script src="app.js" defer onerror="document.documentElement.classList.remove('scene-starting')"></script>
 </body>
 </html>

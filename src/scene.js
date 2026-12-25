@@ -216,7 +216,6 @@ export function createScene(canvas, anchors) {
     }
     const now = performance.now();
     frame(now);
-    await renderer.compileAsync(scene, camera);
     warmed = true; slow = 0; last = performance.now();
     requestAnimationFrame(tick);
   })();

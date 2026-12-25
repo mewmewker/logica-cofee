@@ -44,13 +44,14 @@ h2{font-weight:300;font-size:clamp(38px,5.2vw,84px);line-height:1.02;letter-spac
 .word{display:block;font-size:min(29.5vw,62svh);line-height:.98;letter-spacing:-.065em;color:var(--mist);margin-left:-.065em}
 .hero__spot{position:absolute;left:50%;top:30%;width:min(62vw,88svh);height:62%;translate:-50% 0;container-type:size}
 .hero__preview{position:absolute;left:50%;top:50%;translate:-50% -50%;width:auto;height:min(100cqw,100cqh);max-width:none;pointer-events:none}
-html.scene-starting,html.scene-starting body{overflow:hidden;overscroll-behavior:none}
 .scene-ready .hero__preview{visibility:hidden}
-.scene-loader{position:absolute;z-index:2;left:50%;bottom:16%;translate:-50% 0;display:flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #fff4;border-radius:20px;background:#232426b8;color:#fff;font-size:13px;font-weight:400;white-space:nowrap;pointer-events:none}
-.scene-loader[hidden]{display:none}
-.scene-loader__spinner{width:12px;height:12px;border:1px solid #fff5;border-top-color:currentColor;border-radius:50%;animation:scene-loading .8s linear infinite}
-@keyframes scene-loading{to{transform:rotate(1turn)}}
-@media (prefers-reduced-motion:reduce){.scene-loader__spinner{animation:none}}
+.scene-starting .site-content{visibility:hidden;opacity:0;height:100svh;overflow:clip}
+.site-loader{display:none}
+.scene-starting .site-loader{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at center,#65676a,var(--deep));color:var(--milk)}
+.site-loader img{border-radius:16px}
+.site-loader__spinner{width:24px;height:24px;border:2px solid #fff4;border-top-color:currentColor;border-radius:50%;animation:site-loading .8s linear infinite}
+@keyframes site-loading{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.site-loader__spinner{animation:none}}
 .hero__foot{position:absolute;inset:auto var(--pad) clamp(24px,4.4svh,48px);display:flex;justify-content:space-between;align-items:end;gap:24px;pointer-events:none}
 .hero__foot a{pointer-events:auto}
 .lead{font-size:clamp(20px,1.75vw,28px);line-height:1.25;font-weight:400;letter-spacing:-.01em}
