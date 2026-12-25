@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кофейня «Логика» в Тюмени, ул. Республики, 143</title>
+<meta name="description" content="Кофе без ожидания в центре Тюмени: капучино 350 мл за 279 ₽, раф, чай, сырники и круассаны. Улица Республики, 143 к2. Меню с ценами и маршрут.">
+<meta name="theme-color" content="#5d5f62">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/logika-favicon.png">
+<link rel="preload" as="image" href="assets/cappuccino-preview.webp">
+<link rel="preload" href="fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  document.documentElement.classList.add('scene-starting');
+  setTimeout(() => document.documentElement.classList.remove('scene-starting'), 4000);
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Логика","telephone":"+7-982-962-86-40","priceRange":"₽₽","currenciesAccepted":"RUB","address":{"@type":"PostalAddress","streetAddress":"улица Республики, 143 к2","addressLocality":"Тюмень","postalCode":"625026","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":57.14057,"longitude":65.565397},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"09:00","closes":"17:00"}],"sameAs":["https://t.me/coffeelogica_72","https://vk.ru/club232228771"]}
+</script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="top__name" href="#start" aria-label="Кофейня «Логика», на главную">
+    <svg viewBox="77 61 471 492" width="84" height="88.5" aria-hidden="true">
+      <defs>
+        <filter id="logo-paper" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1.65 0 -.58"/>
+        </filter>
+      </defs>
+      <image href="assets/logika-logo.png" width="631" height="604" filter="url(#logo-paper)"/>
+    </svg>
+  </a>
+  <nav aria-label="Разделы">
+    <a href="#menu">Меню</a><a href="#food">Еда</a><a href="#visit">Как найти</a>
+  </nav>
+  <a class="top__tel" href="tel:+79829628640">+7 982 962-86-40</a>
+</header>
+
+<main>
+  <section class="hero" id="start">
+    <h1><span class="word">Логика</span><span class="sr">, кофейня в Тюмени на улице Республики, 143</span></h1>
+    <div class="spot hero__spot" data-spot data-drink="cappuccino" data-el="17" data-az="-24">
+      <img class="hero__preview" src="assets/cappuccino-preview.webp" width="756" height="533" alt="" fetchpriority="high">
+      <div class="scene-loader" data-scene-loader role="status" hidden>
+        <span class="scene-loader__spinner" aria-hidden="true"></span>
+        Готовим 3D-сцену
+      </div>
+    </div>
+    <div class="hero__foot">
+      <div class="hero__lead">
+        <p class="lead">Кофе без ожидания<br>на Республики, 143</p>
+        <a class="btn btn--line" href="#process" data-play>Как готовим капучино</a>
+      </div>
+      <div class="hero__act">
+        <p class="status" data-status></p>
+        <a class="btn" data-route href="https://2gis.ru/tyumen/directions/points/%7C65.565397%2C57.14057%3B70000001066143867">Построить маршрут</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process" data-process>
+    <div class="process__stage" data-stage>
+      <h2 class="sr">Как готовим капучино</h2>
+      <div class="process__spot" data-brew></div>
+      <ol class="steps" data-steps>
+        <li class=on><h3>Мелем зерно</h3><p>Зёрна падают из бункера в кофемолку, свежий помол сразу идёт в холдер.</p></li>
+        <li><h3>Трамбуем</h3><p>Темпер прижимает кофе в ровную таблетку, чтобы вода прошла через весь слой.</p></li>
+        <li><h3>Варим эспрессо</h3><p>Две тонкие струйки прямо в стаканчик.</p></li>
+        <li><h3>Взбиваем молоко</h3><p>Пар прогревает его и превращает в гладкую пенку.</p></li>
+        <li><h3>Вливаем</h3><p>Молоко смешивается с эспрессо, и на поверхности появляется рисунок.</p></li>
+        <li><h3>Закрываем крышкой</h3><p>Капучино 350&nbsp;мл, 279&nbsp;₽. Можно забирать.</p></li>
+      </ol>
+      <div class="ticks" data-ticks aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2 class="menu__h">Выберите, что налить</h2>
+    <div class="tabs" role="group" aria-label="Раздел меню">
+      <button type="button" data-tab="coffee" aria-pressed="true">Кофе</button>
+      <button type="button" data-tab="tea" aria-pressed="false">Чай и какао</button>
+      <button type="button" data-tab="juice" aria-pressed="false">Соки и коктейль</button>
+      <button type="button" data-tab="cold" aria-pressed="false">Холодное</button>
+    </div>
+    <div class="menu__l" data-group="coffee"><h3>Кофе</h3><ul data-list="coffee"></ul></div>
+    <div class="menu__c">
+      <div class="spot menu__spot" data-spot data-el="30" data-az="-18"></div>
+      <p class="now" aria-live="polite" aria-atomic="true"><span data-now-name>Капучино, 350 мл</span> <b data-now-price>279 ₽</b></p>
+    </div>
+    <div class="menu__r">
+      <div class="tabs tabs--desktop" role="group" aria-label="Чай, соки и холодные напитки">
+        <button type="button" data-desktop-tab="tea" aria-pressed="true">Чай и соки</button>
+        <button type="button" data-desktop-tab="cold" aria-pressed="false">Холодное</button>
+      </div>
+      <div data-group="tea"><h3>Чай и какао</h3><ul data-list="tea"></ul></div>
+      <div data-group="juice"><h3>Соки и коктейль</h3><ul data-list="juice"></ul></div>
+      <div data-group="cold"><ul data-list="cold" aria-label="Холодные напитки"></ul></div>
+    </div>
+  </section>
+
+  <section class="food" id="food">
+    <h2>К кофе</h2>
+    <ul class="food__grid">
+      <li><div class="ph"></div><p>Сырники <b>299 ₽</b></p></li>
+      <li><div class="ph"></div><p>Киш с курицей и сыром <b>259 ₽</b></p></li>
+      <li><div class="ph"></div><p>Круассан, ветчина и сыр <b>189 ₽</b></p></li>
+      <li><div class="ph"></div><p>Круассан миндальный <b>169 ₽</b></p></li>
+      <li><div class="ph"></div><p>Круассан <b>119 ₽</b></p></li>
+    </ul>
+    <h3 class="desserts__title">Десерты</h3>
+    <ul class="food__grid desserts">
+      <li><div class="ph"></div><p>Трубочка со сгущёнкой</p></li>
+      <li><div class="ph"></div><p>Трубочка без начинки</p></li>
+      <li><div class="ph"></div><p>Медовик</p></li>
+      <li><img class="ph" src="assets/cheesecake-new-york.webp" width="800" height="800" alt="" fetchpriority="low" decoding="async"><p>Чизкейк классический «Нью-Йорк»</p></li>
+      <li><img class="ph" src="assets/cheesecake-peanut.webp" width="800" height="800" alt="" fetchpriority="low" decoding="async"><p>Чизкейк карамельный с арахисом</p></li>
+      <li><div class="ph"></div><p>Макарун</p></li>
+    </ul>
+    <div class="room">
+      <img class="ph room__ph" src="assets/window-table.webp" srcset="assets/window-table-600.webp 600w, assets/window-table.webp 1200w" sizes="(max-width: 860px) 100vw, 45vw" width="1200" height="1600" fetchpriority="low" decoding="async" alt="Столик с двумя креслами у окна кофейни «Логика»">
+      <div class="room__t">
+        <h2>Столик у&nbsp;окна</h2>
+        <p>В зале до 12 мест, с ноутбуком тоже можно. Если спешите, соберём навынос.</p>
+        <figure>
+          <blockquote>Редко где можно выпить хорошего кофе, тут можно.</blockquote>
+          <figcaption>Ольга К., отзыв в 2ГИС</figcaption>
+        </figure>
+        <a class="link" href="https://2gis.ru/tyumen/firm/70000001066143867/tab/reviews">4,8 из 5 по 186 оценкам в 2ГИС</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="visit__t">
+      <h2>Допили?<br>Приходите ещё</h2>
+      <p class="status" data-status></p>
+      <dl>
+        <div><dt>Адрес</dt><dd>Республики, 143 к2, 1 этаж</dd></div>
+        <div><dt>Будни</dt><dd>8:00–19:00</dd></div>
+        <div><dt>Выходные</dt><dd>9:00–17:00</dd></div>
+      </dl>
+      <div class="visit__act">
+        <a class="btn" data-route href="https://2gis.ru/tyumen/directions/points/%7C65.565397%2C57.14057%3B70000001066143867">Построить маршрут</a>
+        <a class="btn btn--line" href="tel:+79829628640">Позвонить</a>
+      </div>
+    </div>
+    <div class="spot visit__spot" data-spot data-cut data-drink="dregs" data-el="56" data-az="20"></div>
+    <footer>
+      <p>Ещё две кофейни: <a href="https://2gis.ru/tyumen/branches/70000001105146316">«Централь» на Новгородской, 20 и «Кварталы» на Подшибякина, 11</a></p>
+      <p><a href="https://t.me/coffeelogica_72">Telegram</a> <a href="https://vk.ru/club232228771">ВКонтакте</a></p>
+      <p class="legal">ИП Васильева М. И. Цены не являются публичной офертой.</p>
+      <div class="footer__replay"><a class="btn btn--line" href="#top">Посмотреть анимацию ещё раз</a></div>
+    </footer>
+  </section>
+</main>
+
+<div class="dock"><a class="btn" data-route href="https://2gis.ru/tyumen/directions/points/%7C65.565397%2C57.14057%3B70000001066143867">Маршрут</a><a class="btn btn--line" href="tel:+79829628640">Позвонить</a></div>
+<dialog id="route-picker" class="route-picker" aria-labelledby="route-title">
+  <div class="route-picker__body">
+    <header class="route-picker__header">
+      <h2 id="route-title">Выберите карты</h2>
+      <form method="dialog">
+        <button class="route-picker__close" aria-label="Закрыть">×</button>
+      </form>
+    </header>
+    <p>Тюмень, ул. Республики, 143 к2</p>
+    <div class="route-picker__links">
+      <a href="https://2gis.ru/tyumen/directions/points/%7C65.565397%2C57.14057%3B70000001066143867" autofocus>
+        <img src="assets/maps-2gis.png" width="32" height="32" alt="">
+        2ГИС
+      </a>
+      <a href="https://yandex.ru/maps/org/logika/186411427402/">
+        <img src="assets/maps-yandex.svg" width="32" height="32" alt="">
+        Яндекс Карты
+      </a>
+    </div>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

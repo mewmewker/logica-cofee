@@ -1,0 +1,16 @@
+{
+  "name": "logika-coffee",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=app.js",
+    "dev": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=app.js --servedir=. --serve=127.0.0.1:5173"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geologica": "^5.3.1",
+    "esbuild": "^0.28.2"
+  }
+}
