@@ -40,6 +40,22 @@ h2{font-weight:300;font-size:clamp(38px,5.2vw,84px);line-height:1.02;letter-spac
 .status.open::before{background:#9fe07a}
 
 .hero{position:relative;height:100svh;min-height:600px;overflow:clip}
+.hero__snow{position:absolute;inset:0 0 32%;pointer-events:none;opacity:.38;mask-image:linear-gradient(transparent,#000 22%,#000 58%,transparent)}
+.hero__snow::before,.hero__snow::after{content:"";position:absolute;inset:-150px 0 0;background-repeat:repeat}
+.hero__snow::before{
+  background-image:radial-gradient(circle at 16% 22%,#fff 0 1px,transparent 1.8px),
+    radial-gradient(circle at 70% 76%,#fff 0 1px,transparent 1.8px);
+  background-size:190px 150px;
+  animation:hero-snow 4.8s ease-out both;
+}
+.hero__snow::after{
+  background-image:radial-gradient(circle at 63% 41%,#fffc 0 1.5px,transparent 2.3px);
+  background-size:260px 125px;
+  animation:hero-snow 4.8s ease-out both reverse;
+}
+@keyframes hero-snow{from{transform:translateY(-28px)}to{transform:translateY(72px)}}
+.scene-starting .hero__snow::before,.scene-starting .hero__snow::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.hero__snow::before,.hero__snow::after{animation:none}}
 .hero h1{position:absolute;inset:clamp(56px,9svh,92px) 0 auto;text-align:center;font-weight:300}
 .word{display:block;font-size:min(29.5vw,62svh);line-height:.98;letter-spacing:-.065em;color:var(--mist);margin-left:-.065em}
 .hero__spot{position:absolute;left:50%;top:30%;width:min(62vw,88svh);height:62%;translate:-50% 0;container-type:size}
@@ -87,13 +103,11 @@ h2{font-weight:300;font-size:clamp(38px,5.2vw,84px);line-height:1.02;letter-spac
 .drink{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:42px;font-size:16px;line-height:1.2;border-bottom:1px solid #ffffff21;transition:padding .25s,color .2s}
 .drink small{font-size:13px;color:var(--soft)}
 .drink__label{flex:1}
-.drink__photo{flex:0 0 42px;height:42px;overflow:hidden;margin-block:5px}
-.drink__photo img{display:block;width:100%;height:100%;object-fit:cover}
 .drink span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
 .drink:hover{color:var(--kraft)}
 .drink:focus-visible{outline:2px solid var(--kraft);outline-offset:-2px}
 .drink[aria-pressed=true]{color:var(--kraft);padding-left:12px;font-weight:500;border-color:var(--kraft)}
-.drink-card{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:14px;padding-block:6px 8px;border-bottom:1px solid #ffffff21}
+.drink-card{padding-block:6px 8px;border-bottom:1px solid #ffffff21}
 .drink-card:has(.drink[aria-pressed=true]){border-color:var(--kraft)}
 .drink-card .drink{min-height:30px;border:0;padding:0}
 .drink-sizes{position:relative;display:inline-grid;grid-template-columns:repeat(var(--sizes),1fr);max-width:100%;margin-top:3px;padding:3px;background:#1f20224d;border-radius:20px;isolation:isolate}
@@ -136,6 +150,7 @@ dl{max-width:460px;font-size:18px}
 dl div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #ffffff21}
 dt{color:var(--soft)}dd{text-align:right}
 .visit__act{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.visit__offers{margin-top:16px}
 .visit__spot{width:100%;height:min(66svh,44vw)}
 footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:15px;color:var(--soft)}
 .footer__replay{flex:0 0 100%;margin-top:16px}

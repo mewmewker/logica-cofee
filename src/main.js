@@ -13,7 +13,7 @@ const menu = {
     ['espresso', 'Эспрессо', [[30, 179]]],
     ['americano', 'Американо', [[250, 199], [350, 239]]],
     ['filter', 'Фильтр', [[350, 249]]],
-    ['raf', 'Раф классический', [[350, 349], [410, 399]], 'raf'],
+    ['raf', 'Раф классический', [[350, 349], [410, 399]]],
     ['cheeseRaf', 'Раф сырный', [[350, 349]]],
     ['halvaRaf', 'Раф халва', [[300, 349]]],
     ['peanutRaf', 'Раф арахисовый', [[350, 349]]],
@@ -45,8 +45,6 @@ const menu = {
 };
 
 let scene = null, picked = 'cappuccino', pickedVolume = 350;
-// Миниатюры, прикреплённые к конкретным позициям в меню 2ГИС.
-const photographed = new Set(['cappuccino', 'flat', 'mocha', 'cocoa', 'buckthorn', 'berry', 'orange', 'black']);
 const volume = ml => `${ml} мл`;
 const rubles = price => `${price} ₽`;
 function pick(btn, look, name, ml, price) {
@@ -57,20 +55,8 @@ function pick(btn, look, name, ml, price) {
   pickedVolume = ml;
   scene?.pour(look, ml);
 }
-for (const [group, items] of Object.entries(menu)) items.forEach(([id, name, variants, photo = photographed.has(id) ? id : null]) => {
+for (const [group, items] of Object.entries(menu)) items.forEach(([id, name, variants]) => {
   const li = document.createElement('li');
-  const thumb = document.createElement('span');
-  thumb.className = 'ph drink__photo';
-  thumb.setAttribute('aria-hidden', 'true');
-  if (photo) {
-    const img = document.createElement('img');
-    img.alt = '';
-    img.fetchPriority = 'low';
-    img.decoding = 'async';
-    img.addEventListener('error', () => img.remove(), { once: true });
-    img.src = `assets/menu/${photo}.jpg`;
-    thumb.append(img);
-  }
   const multiple = variants.length > 1;
   const initialIndex = id === 'cappuccino' ? variants.findIndex(([ml]) => ml === 350) : 0;
   const [initialMl, initialPrice] = variants[initialIndex];
@@ -82,7 +68,6 @@ for (const [group, items] of Object.entries(menu)) items.forEach(([id, name, var
   button.innerHTML = `<span class="drink__label">${name}${size}</span><span>${rubles(initialPrice)}</span>`;
   if (multiple) {
     li.className = 'drink-card';
-    const body = document.createElement('div');
     const sizes = document.createElement('div');
     sizes.className = 'drink-sizes';
     sizes.setAttribute('role', 'group');
@@ -108,10 +93,8 @@ for (const [group, items] of Object.entries(menu)) items.forEach(([id, name, var
       return option;
     });
     sizes.append(...controls);
-    body.append(button, sizes);
-    li.append(thumb, body);
+    li.append(button, sizes);
   } else {
-    button.prepend(thumb);
     button.addEventListener('click', () => pick(button, id, name, initialMl, initialPrice));
     li.append(button);
   }
