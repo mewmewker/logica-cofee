@@ -166,22 +166,29 @@ async function startScene() {
     }).catch(useStaticPage);
     const timeout = new Promise(resolve => { deadline = setTimeout(resolve, 20000); });
     await Promise.race([sceneReady, timeout]);
-    void sceneReady.then(() => scene?.warmMenu()).catch(error => {
-      console.warn('Фоновая подготовка текстур меню прервалась', error);
-    });
   } catch (e) {
     useStaticPage(e);
   } finally {
     clearTimeout(deadline);
     document.documentElement.classList.remove('scene-starting');
-    for (const photo of $$('img.ph[loading="lazy"]')) {
-      photo.fetchPriority = 'low';
-      photo.loading = 'eager';
-    }
     // Пока контент был скрыт, браузер мог пропустить переход по якорю.
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    $$('[data-process], #menu').forEach(section => prepareBelowHero.observe(section));
   }
 }
+
+// Пока посетитель крутит стаканчик на первом экране, загрузка меню не мешает жесту.
+const prepareBelowHero = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.intersectionRatio >= .01)) return;
+  prepareBelowHero.disconnect();
+  for (const photo of $$('img.ph[loading="lazy"]')) {
+    photo.fetchPriority = 'low';
+    photo.loading = 'eager';
+  }
+  void scene?.warmMenu().catch(error => {
+    console.warn('Фоновая подготовка текстур меню прервалась', error);
+  });
+}, { threshold: .01 });
 function useStaticPage(e) {
   console.warn('3D недоступно, страница работает без сцены', e);
   scene = null;

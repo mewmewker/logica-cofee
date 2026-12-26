@@ -57,14 +57,17 @@ export function createScene(canvas, anchors) {
   let track = null, onStep = null, step = -1;
 
   let quality = 1, W = 1, H = 1, spots = [];
+  let bufferWidth, bufferHeight, bufferRatio;
   const state = { id: 'cappuccino', picked: 'cappuccino', next: null, cold: 0, coldTarget: 0, level: drinks.cappuccino.look.level, pour: 1, px: 0, py: 0, mx: 0, my: 0, turn: 0, kick: 0 };
   const cupSizes = { 250: [.93, .83], 350: [1, 1], 410: [1.035, 1.095] };
   let pickedVolume = 350, cupWidth = 1, cupHeight = 1;
   cup.setLook('cappuccino', drinks.cappuccino.look);
 
   function resizeBuffer() {
-    const ratio = Math.min(devicePixelRatio, 1.75, Math.sqrt(1_250_000 / (W * H)));
-    renderer.setDrawingBufferSize(W, H, ratio * quality);
+    const ratio = Math.min(devicePixelRatio, 1.75, Math.sqrt(1_250_000 / (W * H))) * quality;
+    if (W === bufferWidth && H === bufferHeight && ratio === bufferRatio) return;
+    bufferWidth = W; bufferHeight = H; bufferRatio = ratio;
+    renderer.setDrawingBufferSize(W, H, ratio);
     renderer.transmissionResolutionScale = Math.max(.5, quality);
   }
 
@@ -195,10 +198,20 @@ export function createScene(canvas, anchors) {
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { state.px = e.clientX / W * 2 - 1; state.py = e.clientY / H * 2 - 1; } }, { passive: true });
   // Чашку можно покрутить: тянуть за область вокруг неё.
   anchors.forEach(a => {
-    let x = null;
-    a.addEventListener('pointerdown', e => { x = e.clientX; a.setPointerCapture(e.pointerId); });
-    a.addEventListener('pointermove', e => { if (x !== null) { state.turn += (e.clientX - x) * .008; x = e.clientX; } });
-    ['pointerup', 'pointercancel'].forEach(n => a.addEventListener(n, () => { x = null; }));
+    let pointer = null, x;
+    a.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      pointer = e.pointerId; x = e.clientX;
+      a.setPointerCapture(pointer);
+    });
+    a.addEventListener('pointermove', e => {
+      if (e.pointerId !== pointer) return;
+      state.turn += (e.clientX - x) * .008;
+      x = e.clientX;
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => a.addEventListener(n, e => {
+      if (e.pointerId === pointer) pointer = null;
+    }));
   });
   addEventListener('resize', measure);
   new ResizeObserver(measure).observe(document.body);
@@ -207,6 +220,19 @@ export function createScene(canvas, anchors) {
   function tick(now) {
     frame(now);
     requestAnimationFrame(tick);
+  }
+  const gl = renderer.getContext();
+  async function waitForFirstFrame() {
+    const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (!fence) return;
+    gl.flush();
+    try {
+      while (gl.clientWaitSync(fence, 0, 0) === gl.TIMEOUT_EXPIRED) {
+        await new Promise(resolve => requestAnimationFrame(resolve));
+      }
+    } finally {
+      gl.deleteSync(fence);
+    }
   }
   const ready = (async () => {
     // Ключевые кадры покрывают модели, потоки, пар, рисунок и крышку.
@@ -226,16 +252,35 @@ export function createScene(canvas, anchors) {
     shadowKey = '';
     last = now;
     frame(now);
+    await waitForFirstFrame();
+    last = performance.now();
     requestAnimationFrame(tick);
   })();
 
   async function warmMenu() {
+    const nearMenu = () => !document.hidden && scrollY >= track.top - 2 && scrollY < spots[1].y + H;
     for (const [id, { look }] of Object.entries(drinks)) {
       if (id === 'cappuccino' || id === 'brewEspresso') continue;
-      await new Promise(resolve => {
-        if (typeof requestIdleCallback === 'function') requestIdleCallback(resolve, { timeout: 600 });
-        else setTimeout(resolve, 60);
-      });
+      do {
+        if (!nearMenu()) {
+          await new Promise(resolve => {
+            const resume = () => {
+              if (!nearMenu()) return;
+              removeEventListener('scroll', resume);
+              removeEventListener('resize', resume);
+              document.removeEventListener('visibilitychange', resume);
+              resolve();
+            };
+            addEventListener('scroll', resume, { passive: true });
+            addEventListener('resize', resume);
+            document.addEventListener('visibilitychange', resume);
+          });
+        }
+        await new Promise(resolve => {
+          if (typeof requestIdleCallback === 'function') requestIdleCallback(resolve, { timeout: 1200 });
+          else setTimeout(resolve, 120);
+        });
+      } while (!nearMenu());
       renderer.initTexture(look.glass ? glassTexture(look) : surfaceTexture(id, look));
     }
   }
