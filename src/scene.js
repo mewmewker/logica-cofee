@@ -61,7 +61,6 @@ export function createScene(canvas, anchors) {
   const cupSizes = { 250: [.93, .83], 350: [1, 1], 410: [1.035, 1.095] };
   let pickedVolume = 350, cupWidth = 1, cupHeight = 1;
   cup.setLook('cappuccino', drinks.cappuccino.look);
-  glass.setLook(drinks.bumble.look);
 
   function resizeBuffer() {
     const ratio = Math.min(devicePixelRatio, 1.75, Math.sqrt(1_250_000 / (W * H)));
@@ -114,11 +113,10 @@ export function createScene(canvas, anchors) {
   }
 
   let cleared = false, last = performance.now(), time = 0, frames = 0, slow = 0, shadowKey = '', shadowAt = -Infinity;
-  let warmed = false;
   addEventListener('visibilitychange', () => { last = performance.now(); slow = 0; });
-  function frame(now) {
+  function frame(now, preview) {
     const raw = (now - last) / 1000, dt = Math.min(.12, raw); last = now;
-    const p = pose(), half = p.unit * CUP_SPAN * .8, brewing = p.u >= 0 && p.u < 4.9, away = p.u > STEPS + .99 && ( p.y + half < 0 || p.y - half > H);
+    const p = preview ?? pose(), half = p.unit * CUP_SPAN * .8, brewing = p.u >= 0 && p.u < 4.9, away = p.u > STEPS + .99 && ( p.y + half < 0 || p.y - half > H);
     const snap = reduce || away, k = snap ? 1 : 1 - Math.exp(-dt * 6);
     if (!reduce) time += dt;
 
@@ -146,7 +144,8 @@ export function createScene(canvas, anchors) {
     if (processOwnsCup) state.level = p.u < 0 ? drinks.cappuccino.look.level : b.level;
     cup.setLevel(state.level);
     cup.setPour(brewing ? b.milkBlend : 0, brewing ? b.artGrowth : 0);
-    const now6 = clamp(Math.floor(p.u), 0, STEPS - 1); if (now6 !== step) { step = now6; onStep?.(step); }
+    const now6 = clamp(Math.floor(p.u), 0, STEPS - 1);
+    if (!preview && now6 !== step) { step = now6; onStep?.(step); }
     const cold = state.coldTarget;
     state.cold += (cold - state.cold) * k;
     if (away) { if (!cleared) { renderer.clear(); cleared = true; } return; }
@@ -185,9 +184,10 @@ export function createScene(canvas, anchors) {
     renderer.shadowMap.needsUpdate = sk !== shadowKey && (shadowKey === '' || now - shadowAt >= 1000 / 24);
     if (renderer.shadowMap.needsUpdate) { shadowKey = sk; shadowAt = now; }
     renderer.render(scene, camera);
+    if (preview) return;
     if (frames === 0) document.documentElement.classList.add('scene-ready');
     // На слабых устройствах постепенно снижаем разрешение сцены.
-    if (++frames > 8 && warmed && !document.hidden) slow += raw > .034 ? Math.min(3, raw / .034) : -.75;
+    if (++frames > 8 && !document.hidden) slow += raw > .034 ? Math.min(3, raw / .034) : -.75;
     slow = Math.max(0, slow);
     if (slow > 18 && quality > .56) { quality = Math.max(.56, quality * .82); slow = 0; resizeBuffer(); }
   }
@@ -209,18 +209,40 @@ export function createScene(canvas, anchors) {
     requestAnimationFrame(tick);
   }
   const ready = (async () => {
-    for (const [id, { look }] of Object.entries(drinks)) {
-      // Подготовка текстур не зависит от частоты кадров WebGL.
+    // Ключевые кадры покрывают модели, потоки, пар, рисунок и крышку.
+    // Рисуем в маленьком viewport, сохраняя материалы и настройки основного рендера.
+    for (const u of [-1, .6, 1.65, 2.64, 3.65, 4.68, 5.55]) {
       await new Promise(resolve => setTimeout(resolve, 0));
-      renderer.initTexture(look.glass ? glassTexture(look) : surfaceTexture(id, look));
+      const view = u === -1 ? { ...spots[0], ty: .95, span: CUP_SPAN } : shot(u);
+      const preview = { ...view, x: W / 2, y: H / 2, unit: H / view.span, u, drink: 'cappuccino' };
+      renderer.setViewport(0, 0, Math.ceil(W / 4), Math.ceil(H / 4));
+      try {
+        frame(performance.now(), preview);
+      } finally {
+        renderer.setViewport(0, 0, W, H);
+      }
     }
     const now = performance.now();
+    shadowKey = '';
+    last = now;
     frame(now);
-    warmed = true; slow = 0; last = performance.now();
     requestAnimationFrame(tick);
   })();
+
+  async function warmMenu() {
+    for (const [id, { look }] of Object.entries(drinks)) {
+      if (id === 'cappuccino' || id === 'brewEspresso') continue;
+      await new Promise(resolve => {
+        if (typeof requestIdleCallback === 'function') requestIdleCallback(resolve, { timeout: 600 });
+        else setTimeout(resolve, 60);
+      });
+      renderer.initTexture(look.glass ? glassTexture(look) : surfaceTexture(id, look));
+    }
+  }
+
   return {
     ready,
+    warmMenu,
     onStep(fn) { onStep = fn; if (step >= 0) fn(step); },
     // Проиграть всё приготовление без ручной прокрутки. Любое действие посетителя останавливает.
     play() {

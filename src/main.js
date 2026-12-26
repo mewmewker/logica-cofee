@@ -152,23 +152,32 @@ async function startScene() {
   // Показать экран загрузки до инициализации WebGL.
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   let deadline;
-  const pageReady = Promise.allSettled([
-    document.fonts?.ready,
-    $('.hero__preview').decode(),
-  ]);
   try {
-    scene = createScene($('#scene'), $$('[data-spot]'));
-    scene.pour(picked, pickedVolume);
+    const activeScene = createScene($('#scene'), $$('[data-spot]'));
     const steps = $$('[data-steps] li'), ticks = $$('[data-ticks] i');
-    scene.onStep(n => { steps.forEach((s, i) => s.classList.toggle('on', i === n)); ticks.forEach((t, i) => t.classList.toggle('on', i <= n)); });
-    const sceneReady = scene.ready.catch(useStaticPage);
+    activeScene.onStep(n => {
+      steps.forEach((s, i) => s.classList.toggle('on', i === n));
+      ticks.forEach((t, i) => t.classList.toggle('on', i <= n));
+    });
+    const sceneReady = activeScene.ready.then(async () => {
+      scene = activeScene;
+      scene.pour(picked, pickedVolume);
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }).catch(useStaticPage);
     const timeout = new Promise(resolve => { deadline = setTimeout(resolve, 20000); });
-    await Promise.race([Promise.all([sceneReady, pageReady]), timeout]);
+    await Promise.race([sceneReady, timeout]);
+    void sceneReady.then(() => scene?.warmMenu()).catch(error => {
+      console.warn('Фоновая подготовка текстур меню прервалась', error);
+    });
   } catch (e) {
     useStaticPage(e);
   } finally {
     clearTimeout(deadline);
     document.documentElement.classList.remove('scene-starting');
+    for (const photo of $$('img.ph[loading="lazy"]')) {
+      photo.fetchPriority = 'low';
+      photo.loading = 'eager';
+    }
     // Пока контент был скрыт, браузер мог пропустить переход по якорю.
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   }
