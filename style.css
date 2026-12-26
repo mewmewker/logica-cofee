@@ -155,7 +155,9 @@ dt{color:var(--soft)}dd{text-align:right}
 .visit__spot{width:100%;height:min(66svh,44vw)}
 footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:15px;color:var(--soft)}
 .footer__replay{flex:0 0 100%;margin-top:16px}
-footer p:nth-child(2) a{margin-right:18px}.legal{margin-left:auto}
+.footer__socials a{margin-right:18px}
+.footer__credits{flex:0 0 100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:8px;padding-top:14px;border-top:1px solid #ffffff3d}
+.legal{font-size:13px}
 .dock{display:none}
 
 @media (max-width:860px){
@@ -186,7 +188,7 @@ footer p:nth-child(2) a{margin-right:18px}.legal{margin-left:auto}
   .food__grid p{font-size:16px;flex-direction:column;gap:2px}
   .room,.visit{grid-template-columns:1fr}
   .visit{padding-bottom:110px;gap:28px}.visit__spot{order:-1;height:78vw}
-  .visit__act{display:none}.legal{margin-left:0}footer a{line-height:1.9}
+  .visit__act{display:none}footer a{line-height:1.9}
   .dock{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--deep)}
   .dock .btn{min-height:50px;padding:0 10px}
 }
