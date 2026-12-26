@@ -15,12 +15,12 @@ export function makeCup() {
   const kraft = new THREE.MeshStandardMaterial({ map, bumpMap: map, bumpScale: .19, roughness: .88, envMapIntensity: .75 });
   const paper = new THREE.MeshStandardMaterial({ color: '#efece6', roughness: .6, side: THREE.DoubleSide });
   const foot = new THREE.Mesh(new THREE.LatheGeometry([V(0, .035), V(.544, .035), V(.557, .009), V(.572, .003), V(.582, .015), V(.588, .034), V(.59, .079), V(.603, .2)], 128), paper);
-  const outer = new THREE.Mesh(new THREE.LatheGeometry([V(.603, .2), V(.7, 1), V(.812, 1.9)], 128, Math.PI), kraft);
-  const inner = new THREE.Mesh(new THREE.LatheGeometry([V(.79, 1.95), V(.545, .1), V(.001, .1)], 128), paper);
+  const outer = new THREE.Mesh(new THREE.LatheGeometry([V(.603, .2), V(.7, 1), V(.812, 1.9), V(.815, 1.94), V(.808, 1.95), V(.767, 1.95)], 128, Math.PI), kraft);
+  const inner = new THREE.Mesh(new THREE.LatheGeometry([V(.737, 1.954), V(.79, 1.938), V(.545, .1), V(.001, .1)], 128), paper);
   const lip = new THREE.Mesh(new THREE.LatheGeometry([
-    V(.812, 1.902), V(.829, 1.905), V(.840, 1.917), V(.843, 1.933),
-    V(.838, 1.943), V(.826, 1.952), V(.809, 1.956), V(.796, 1.951),
-    V(.788, 1.938), V(.788, 1.91),
+    V(.767, 1.947), V(.765, 1.952), V(.763, 1.964), V(.759, 1.972),
+    V(.752, 1.975), V(.745, 1.972), V(.740, 1.966), V(.738, 1.959),
+    V(.737, 1.954),
   ], 128), paper);
   cup.add(foot, outer, inner, lip);
   cup.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
