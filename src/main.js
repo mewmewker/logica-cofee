@@ -162,6 +162,7 @@ async function startScene() {
     const sceneReady = activeScene.ready.then(async () => {
       scene = activeScene;
       scene.pour(picked, pickedVolume);
+      prepareMenu();
       await new Promise(resolve => setTimeout(resolve, 1000));
     }).catch(useStaticPage);
     const timeout = new Promise(resolve => { deadline = setTimeout(resolve, 20000); });
@@ -185,10 +186,12 @@ const prepareBelowHero = new IntersectionObserver(entries => {
     photo.fetchPriority = 'low';
     photo.loading = 'eager';
   }
+}, { threshold: .01 });
+function prepareMenu() {
   void scene?.warmMenu().catch(error => {
     console.warn('Фоновая подготовка текстур меню прервалась', error);
   });
-}, { threshold: .01 });
+}
 function useStaticPage(e) {
   console.warn('3D недоступно, страница работает без сцены', e);
   scene = null;

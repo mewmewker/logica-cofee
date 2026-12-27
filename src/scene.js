@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { makeCup, makeGlass, makeSteam, makeGround } from './models.js';
 import { drinks } from './drinks.js';
 import { createProcess, camera as shot, STEPS } from './process.js';
-import { glassTexture, surfaceTexture } from './textures.js';
+import { glassTexture, menuPainter, surfaceTexture } from './textures.js';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = t => t * t * (3 - 2 * t);
@@ -56,7 +56,7 @@ export function createScene(canvas, anchors) {
   const brew = createProcess(scene, cup);
   let track = null, onStep = null, step = -1;
 
-  let quality = 1, W = 1, H = 1, spots = [];
+  let stableFrames = 0, quality = 1, W = 1, H = 1, spots = [];
   let bufferWidth, bufferHeight, bufferRatio;
   const state = { id: 'cappuccino', picked: 'cappuccino', next: null, cold: 0, coldTarget: 0, level: drinks.cappuccino.look.level, pour: 1, px: 0, py: 0, mx: 0, my: 0, turn: 0, kick: 0 };
   const cupSizes = { 250: [.93, .83], 350: [1, 1], 410: [1.035, 1.095] };
@@ -87,6 +87,7 @@ export function createScene(canvas, anchors) {
       size: Math.min(b.height, b.width * (W <= 860 ? 1.08 : 1.3)),
     };
     shadowKey = '';
+    wake();
   }
 
   // Номер шага приготовления по прокрутке: от -1 (первый экран) до STEPS + 1 (меню).
@@ -192,6 +193,14 @@ export function createScene(canvas, anchors) {
     // На слабых устройствах постепенно снижаем разрешение сцены.
     if (++frames > 8 && !document.hidden) slow += raw > .034 ? Math.min(3, raw / .034) : -.75;
     slow = Math.max(0, slow);
+    // Recover after a transient pause (shader compilation, resize or a slow tab switch).
+    stableFrames = quality < 1 && raw < .023 && slow === 0 ? stableFrames + 1 : 0;
+    if (stableFrames >= 180) {
+      quality = Math.min(1, quality / .82);
+      stableFrames = 0;
+      resizeBuffer();
+      shadowKey = '';
+    }
     if (slow > 18 && quality > .56) { quality = Math.max(.56, quality * .82); slow = 0; resizeBuffer(); }
   }
 
@@ -216,11 +225,20 @@ export function createScene(canvas, anchors) {
   addEventListener('resize', measure);
   new ResizeObserver(measure).observe(document.body);
   document.fonts?.ready.then(measure);
+  let sleeping = false;
   measure();
   function tick(now) {
     frame(now);
+    sleeping = cleared;
+    if (!sleeping) requestAnimationFrame(tick);
+  }
+  function wake() {
+    if (!sleeping) return;
+    sleeping = false;
+    last = performance.now();
     requestAnimationFrame(tick);
   }
+  addEventListener('scroll', wake, { passive: true });
   const gl = renderer.getContext();
   async function waitForFirstFrame() {
     const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
@@ -235,6 +253,10 @@ export function createScene(canvas, anchors) {
     }
   }
   const ready = (async () => {
+    const compilation = renderer.extensions.has('KHR_parallel_shader_compile')
+      ? renderer.compileAsync(scene, camera) : null;
+    surfaceTexture('brewEspresso', drinks.brewEspresso.look);
+    await compilation;
     // Ключевые кадры покрывают модели, потоки, пар, рисунок и крышку.
     // Рисуем в маленьком viewport, сохраняя материалы и настройки основного рендера.
     for (const u of [-1, .6, 1.65, 2.64, 3.65, 4.68, 5.55]) {
@@ -258,31 +280,24 @@ export function createScene(canvas, anchors) {
   })();
 
   async function warmMenu() {
-    const nearMenu = () => !document.hidden && scrollY >= track.top - 2 && scrollY < spots[1].y + H;
-    for (const [id, { look }] of Object.entries(drinks)) {
-      if (id === 'cappuccino' || id === 'brewEspresso') continue;
-      do {
-        if (!nearMenu()) {
-          await new Promise(resolve => {
-            const resume = () => {
-              if (!nearMenu()) return;
-              removeEventListener('scroll', resume);
-              removeEventListener('resize', resume);
-              document.removeEventListener('visibilitychange', resume);
-              resolve();
-            };
-            addEventListener('scroll', resume, { passive: true });
-            addEventListener('resize', resume);
-            document.addEventListener('visibilitychange', resume);
-          });
-        }
+    const painter = menuPainter();
+    try {
+      const first = ['flat', 'latte', 'mocha', 'americano'];
+      const ids = [...new Set([...first, ...Object.keys(drinks)])];
+      for (const id of ids) {
+        if (['cappuccino','brewEspresso','doppio'].includes(id)) continue;
+        const { look } = drinks[id];
+        if (document.hidden) await new Promise(resolve =>
+          document.addEventListener('visibilitychange', resolve, { once: true }));
         await new Promise(resolve => {
-          if (typeof requestIdleCallback === 'function') requestIdleCallback(resolve, { timeout: 1200 });
-          else setTimeout(resolve, 120);
+          if (window.requestIdleCallback) requestIdleCallback(resolve, { timeout: 350 });
+          else setTimeout(resolve, 50);
         });
-      } while (!nearMenu());
-      renderer.initTexture(look.glass ? glassTexture(look) : surfaceTexture(id, look));
-    }
+        const texture = look.glass ? glassTexture(look) : await painter.prepare(id, look);
+        await new Promise(requestAnimationFrame);
+        renderer.initTexture(texture);
+      }
+    } finally { painter.stop(); }
   }
 
   return {
