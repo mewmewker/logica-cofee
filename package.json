@@ -4,7 +4,10 @@
   "version": "0.1.0",
   "scripts": {
     "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=app.js",
-    "dev": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=app.js --servedir=. --serve=127.0.0.1:5173"
+    "dev": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=app.js --servedir=. --serve=127.0.0.1:5173",
+    "admin": "node admin-panel/server.mjs",
+    "admin:password": "node admin-panel/provision.mjs",
+    "test:menu": "node --test admin-panel/menu.test.mjs"
   },
   "dependencies": {
     "three": "^0.188.0"

@@ -219,3 +219,5 @@ footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:15px
 }
 @media(pointer:coarse){.drink-card .drink{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.steps li.on,.drink{transition:none}}
+.drink-sizes--wrap{display:flex;flex-wrap:wrap;border-radius:12px}.drink-sizes--wrap::before{display:none}.drink-sizes--wrap button[aria-pressed=true]{background:var(--kraft)}
+.food-variants{display:grid;gap:4px;text-align:right;font-size:.85em;white-space:nowrap}
