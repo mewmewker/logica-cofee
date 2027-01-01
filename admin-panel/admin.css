@@ -2,3 +2,12 @@
 @media(max-width:850px){.admin main{padding:25px 20px}.layout{grid-template-columns:1fr;gap:10px}.layout aside{padding:0}.layout nav{display:flex;overflow:auto;gap:6px}.group-button{white-space:nowrap;gap:8px}.history-link{margin:4px 0}.catalog{padding:15px}.intro,.publishbar{align-items:flex-start;flex-direction:column}.edit-layout{grid-template-columns:1fr}.admin .bar{padding:15px 20px}.brand span{display:none}.table-head{display:none}.item-row{grid-template-columns:1fr auto;gap:8px}.item-row .variant-lines{grid-column:1;grid-row:2}.row-actions{grid-column:2;grid-row:1/3;flex-wrap:wrap;max-width:120px}.catalog-head{align-items:flex-start}.catalog-head button{font-size:12px;padding:9px}.admin dialog{padding:18px}.dialog-actions{flex-wrap:wrap}.preview-cols{grid-template-columns:1fr 1fr}.bar-actions{gap:5px}.bar-actions a{font-size:11px}.brand img{width:86px}.admin input,.admin select{font-size:16px}}
 
 .admin .brand svg{flex:none}.layout>aside,.catalog{min-width:0}.layout nav{max-width:100%}.variant-row .icon{align-self:end;height:44px}.admin .dialog-actions{color:inherit}@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}.admin .bar a{white-space:nowrap}.catalog-head{flex-wrap:wrap}.item-row{grid-template-columns:minmax(0,1fr) auto}.preview-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.preview .drink{flex-wrap:wrap;gap:3px}.preview .drink-sizes{display:flex;flex-wrap:wrap;border-radius:12px}.preview .drink-sizes::before{display:none}.preview .drink-sizes button[aria-pressed=true]{background:var(--kraft)}.admin .brand svg{width:37px;height:39px}}
+.branch-field{display:flex;align-items:center;gap:12px;margin:12px 0 0;font-size:14px}
+.branch-field select{min-height:44px;min-width:170px;padding:8px 12px;border:1px solid #ffffff30;color:inherit;background:#36383b;border-radius:8px;font:inherit}
+.preview.central-preview{--milk:#111;--mist:#595959;--soft:#505050;--kraft:#111;--ink:#fff;background:#fff;color:#111;outline:1px solid #d4d4d4}
+.central-preview .drink,.central-preview .drink-card{border-color:#d4d4d4}
+.central-preview .drink-sizes{background:#e5e5e5}
+.central-preview .drink-sizes::before{background:#111}
+.central-preview .drink[aria-pressed=true]{background:#e6e6e6;color:#111;border-color:#111}
+.central-preview .drink-sizes button[aria-pressed=true]{color:#fff}
+.central-preview .ph:not(img){background:#ddd}

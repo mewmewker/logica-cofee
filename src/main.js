@@ -2,10 +2,16 @@ import { createScene } from './scene.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-import { defaultMenu } from '../admin-panel/default-menu.mjs';
-import { validateMenu, rubles } from '../admin-panel/menu-schema.mjs';
-import { renderItem } from '../admin-panel/menu-view.mjs';
-const menu = validateMenu(document.getElementById('published-menu') ? JSON.parse(document.getElementById('published-menu').textContent) : defaultMenu);
+import {validateSnapshot} from '../menu/snapshot.mjs';
+import {rubles} from '../menu/menu-schema.mjs';
+import { renderItem } from '../menu/menu-view.mjs';
+let snapshot;
+try { snapshot=validateSnapshot(JSON.parse(document.getElementById('published-menu').textContent),document.body.dataset.branch); } catch {
+  snapshot={menu:{groups:{coffee:[],tea:[],juice:[],cold:[],food:[],desserts:[]}},revision:0};
+  const note=document.querySelector('[data-menu-status]');note.hidden=false;note.textContent='Меню временно недоступно. Уточните наличие и цены в кофейне.';
+}
+const menu=snapshot.menu;
+if(snapshot.revision>1)document.querySelector('.branch-menu-note:not([data-menu-status])')?.setAttribute('hidden','');
 let scene = null, picked = 'cappuccino', pickedVolume = 350;
 function pick(btn,item,variant){
   $$('.drink').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
