@@ -219,3 +219,45 @@ footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:15px
 }
 @media(pointer:coarse){.drink-card .drink{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.steps li.on,.drink{transition:none}}
+
+/* Shared entrance and explicit branch navigation. */
+.branch-picker-page{min-height:100svh;background:radial-gradient(ellipse at 30% 45%,#76787a,#4c4e51 65%,#404245)}
+.branch-picker{width:min(1200px,100%);min-height:100svh;margin:auto;padding:clamp(36px,7vw,100px) var(--pad);display:grid;grid-template-columns:1fr .95fr;gap:clamp(32px,6vw,90px);align-items:center}
+.branch-picker__intro{min-width:0}
+.branch-picker__eyebrow{font-size:13px;font-weight:400;text-transform:uppercase;letter-spacing:.11em;color:var(--soft)}
+.branch-picker h1{font-weight:300;font-size:clamp(54px,7.8vw,112px);line-height:.98;letter-spacing:-.06em;margin:28px 0 20px}
+.branch-picker__intro>p:not(.branch-picker__eyebrow){max-width:28em;color:var(--soft);font-size:clamp(16px,1.5vw,20px)}
+.branch-picker__cup{display:block;width:min(100%,420px);height:auto;margin:8px auto -24px;pointer-events:none}
+.branch-picker__choices{border-top:1px solid #fff4}
+.branch-choice{display:grid;grid-template-columns:2em minmax(0,1fr) 44px;gap:clamp(10px,2vw,24px);align-items:center;min-height:120px;padding:20px 10px 20px 0;border-bottom:1px solid #fff4;text-decoration:none}
+.branch-choice:hover,.branch-choice:focus-visible{color:var(--kraft)}
+.branch-choice__number{align-self:start;margin-top:8px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.branch-choice strong{display:block;font-weight:300;font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;line-height:1.15}
+.branch-choice small{display:block;color:var(--soft);font-size:14px;margin-top:7px}
+.branch-choice__arrow{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--mist);border-radius:50%;font-size:22px}
+.branch-choice:hover .branch-choice__arrow,.branch-choice:focus-visible .branch-choice__arrow{background:var(--kraft);color:var(--ink);border-color:var(--kraft)}
+.top__branch{font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.top__wordmark{font-size:clamp(19px,2.1vw,30px);letter-spacing:-.04em;font-weight:400}
+.branch-copy .word{font-size:min(21vw,45svh)}
+.branch-copy .dock{grid-template-columns:1fr}
+.branch-menu-note{grid-column:1/-1;text-align:center;color:var(--soft);font-size:14px}
+@media(max-width:860px){
+ .branch-picker{grid-template-columns:1fr;gap:24px;padding-top:clamp(30px,6vh,60px);padding-bottom:32px;align-content:center}
+ .branch-picker h1{font-size:clamp(48px,12vw,80px);margin:16px 0 12px}
+ .branch-picker__cup{width:min(60%,220px);margin:-4px auto -15px}
+ .branch-choice{min-height:88px;padding-block:12px}
+ .branch-choice strong{font-size:clamp(28px,6.6vw,42px)}
+ .top{flex-wrap:wrap}
+ .top__branch{margin-left:auto}
+ .top__tel{font-size:13px}
+ .top:has(.top__branch) .top__name svg{width:58px;height:61px}
+ .branch-copy .word{font-size:min(23vw,48svh)}
+ .branch-menu-note{order:0}
+}
+@media(max-width:420px){.top:has(.top__branch) .top__tel{display:none}}
+/* Extra combinations supported by the owner menu editor. */
+.drink-sizes--wrap{display:flex;flex-wrap:wrap;border-radius:12px}
+.drink-sizes--wrap::before{display:none}
+.drink-sizes--wrap button[aria-pressed=true]{background:var(--kraft)}
+.food-variants{display:grid;gap:4px;text-align:right;font-size:.85em;white-space:nowrap}
+.branch-menu-note[hidden]{display:none}

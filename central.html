@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кофейня «Централь» в Тюмени</title>
+<meta name="description" content="Кофейня «Централь» в Тюмени. Меню и карточка кофейни в 2ГИС.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/central-logo.png">
+<link rel="preload" as="image" href="assets/cappuccino-preview.webp">
+<link rel="preload" href="fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="app.js" as="script">
+<link rel="preload" href="fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="central.css">
+<script>
+  document.documentElement.classList.add('scene-starting');
+</script>
+
+</head>
+<body class="branch-copy central-theme" data-branch="central">
+<div class="site-loader" role="status">
+  <img src="assets/central-logo.png" width="64" height="64" alt="">
+  <span>Готовим сайт</span>
+  <span class="site-loader__spinner" aria-hidden="true"></span>
+</div>
+<div class="site-content">
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="top__name central-logo" href="#start" aria-label="Кофейня «Централь», на главную"><img src="assets/central-logo.png" width="84" height="84" alt="Кофейня Централь"></a>
+  <nav aria-label="Разделы">
+    <a href="#menu">Меню</a><a href="#food">Еда</a><a href="#visit">Как найти</a>
+  </nav>
+  <a class="top__branch" href="./" aria-label="Выбрать другой филиал">Сменить кофейню <span aria-hidden="true">↗</span></a>
+</header>
+
+<main>
+  <section class="hero" id="start">
+    <div class="hero__snow" aria-hidden="true">
+      <span style="--x:4%;--size:12px;--drift:32px;--duration:14s;--delay:-3s"></span>
+      <span style="--x:10%;--size:18px;--drift:-24px;--duration:12s;--delay:-9s"></span>
+      <span style="--x:17%;--size:9px;--drift:26px;--duration:17s;--delay:-8s"></span>
+      <span style="--x:24%;--size:15px;--drift:43px;--duration:11s;--delay:-2s"></span>
+      <span style="--x:30%;--size:11px;--drift:-33px;--duration:15s;--delay:-12s"></span>
+      <span style="--x:36%;--size:13px;--drift:28px;--duration:13s;--delay:-6s"></span>
+      <span style="--x:43%;--size:10px;--drift:-25px;--duration:16s;--delay:-4s"></span>
+      <span style="--x:49%;--size:16px;--drift:47px;--duration:14s;--delay:-11s"></span>
+      <span style="--x:56%;--size:12px;--drift:-46px;--duration:12s;--delay:-1s"></span>
+      <span style="--x:62%;--size:10px;--drift:28px;--duration:18s;--delay:-11s"></span>
+      <span style="--x:68%;--size:17px;--drift:-33px;--duration:13s;--delay:-4s"></span>
+      <span style="--x:74%;--size:11px;--drift:42px;--duration:16s;--delay:-7s"></span>
+      <span style="--x:80%;--size:14px;--drift:-24px;--duration:11s;--delay:-8s"></span>
+      <span style="--x:86%;--size:10px;--drift:34px;--duration:15s;--delay:-2s"></span>
+      <span style="--x:92%;--size:18px;--drift:-39px;--duration:14s;--delay:-8s"></span>
+      <span style="--x:97%;--size:12px;--drift:-31px;--duration:17s;--delay:-4s"></span>
+    </div>
+    <h1><span class="word">Централь</span><span class="sr">, кофейня в Тюмени</span></h1>
+    <div class="spot hero__spot" data-spot data-drink="cappuccino" data-el="17" data-az="-24">
+      <img class="hero__preview" src="assets/cappuccino-preview.webp" width="756" height="533" alt="" fetchpriority="high">
+    </div>
+    <div class="hero__foot">
+      <div class="hero__lead">
+        <p class="lead">Кофе без ожидания<br>в Тюмени</p>
+        <a class="btn btn--line" href="#process" data-play>Как готовим капучино</a>
+      </div>
+      <div class="hero__act">
+
+        <a class="btn" href="https://2gis.ru/tyumen/firm/70000001105146317?m=65.585515%2C57.157473%2F16">Открыть в 2ГИС</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process" data-process>
+    <div class="process__stage" data-stage>
+      <h2 class="sr">Как готовим капучино</h2>
+      <div class="process__spot" data-brew></div>
+      <ol class="steps" data-steps>
+        <li class=on><h3>Мелем зерно</h3><p>Зёрна падают из бункера в кофемолку, свежий помол сразу идёт в холдер.</p></li>
+        <li><h3>Трамбуем</h3><p>Темпер прижимает кофе в ровную таблетку, чтобы вода прошла через весь слой.</p></li>
+        <li><h3>Варим эспрессо</h3><p>Две тонкие струйки прямо в стаканчик.</p></li>
+        <li><h3>Взбиваем молоко</h3><p>Пар прогревает его и превращает в гладкую пенку.</p></li>
+        <li><h3>Вливаем</h3><p>Молоко смешивается с эспрессо, и на поверхности появляется рисунок.</p></li>
+        <li><h3>Закрываем крышкой</h3><p data-process-offer>Напиток готов. Можно забирать.</p></li>
+      </ol>
+      <div class="ticks" data-ticks aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2 class="menu__h">Выберите, что налить</h2><p class="branch-menu-note" data-menu-status hidden></p><p class="branch-menu-note">Пока показываем меню и цены кофейни «Логика»; уточняйте наличие в выбранной кофейне.</p>
+    <div class="tabs" role="group" aria-label="Раздел меню">
+      <button type="button" data-tab="coffee" aria-pressed="true">Кофе</button>
+      <button type="button" data-tab="tea" aria-pressed="false">Чай и какао</button>
+      <button type="button" data-tab="juice" aria-pressed="false">Соки и коктейль</button>
+      <button type="button" data-tab="cold" aria-pressed="false">Холодное</button>
+    </div>
+    <div class="menu__l" data-group="coffee"><h3>Кофе</h3><ul data-list="coffee"></ul></div>
+    <div class="menu__c">
+      <div class="spot menu__spot" data-spot data-el="30" data-az="-18"></div>
+      <p class="now" aria-live="polite" aria-atomic="true"><span data-now-name></span> <b data-now-price></b></p>
+    </div>
+    <div class="menu__r">
+      <div class="tabs tabs--desktop" role="group" aria-label="Чай, соки и холодные напитки">
+        <button type="button" data-desktop-tab="tea" aria-pressed="true">Чай и соки</button>
+        <button type="button" data-desktop-tab="cold" aria-pressed="false">Холодное</button>
+      </div>
+      <div data-group="tea"><h3>Чай и какао</h3><ul data-list="tea"></ul></div>
+      <div data-group="juice"><h3>Соки и коктейль</h3><ul data-list="juice"></ul></div>
+      <div data-group="cold"><ul data-list="cold" aria-label="Холодные напитки"></ul></div>
+    </div>
+  </section>
+
+  <section class="food" id="food">
+    <h2>К кофе</h2>
+    <ul class="food__grid" data-list="food"></ul>
+    <h3 class="desserts__title">Десерты</h3>
+    <ul class="food__grid desserts" data-list="desserts"></ul>
+    <div class="room">
+      <img class="ph room__ph" src="assets/window-table.webp" srcset="assets/window-table-600.webp 600w, assets/window-table.webp 1200w" sizes="(max-width: 860px) 100vw, 45vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Столик с двумя креслами у окна: фото кофейни «Логика» для примера">
+      <div class="room__t">
+        <h2>Столик у&nbsp;окна</h2>
+        <p>Фото интерьера кофейни «Логика» для примера. Фотографии и описание этой кофейни обновим позже.</p>
+        <a class="link" href="https://2gis.ru/tyumen/firm/70000001105146317?m=65.585515%2C57.157473%2F16">Карточка кофейни в 2ГИС</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="visit__t">
+      <h2>Допили?<br>Приходите ещё</h2>
+
+      <p>Актуальный адрес, часы работы и телефон смотрите в карточке кофейни.</p>
+      <div class="visit__act">
+        <a class="btn" href="https://2gis.ru/tyumen/firm/70000001105146317?m=65.585515%2C57.157473%2F16">Открыть в 2ГИС</a>
+      </div>
+    </div>
+    <div class="spot visit__spot" data-spot data-cut data-drink="dregs" data-el="56" data-az="20"></div>
+    <footer>
+      <p>Другие кофейни: <a href="logika.html">Логика</a> · <a href="kvartaly.html">Кварталы</a></p>
+      <div class="footer__credits">
+        <p>Владелец бизнеса — ИП Васильева М. И.</p>
+        <p>Сайт разработал <a href="https://mewmewker.github.io/portfolio/">ИП Черник Л. Д.</a></p>
+      </div>
+      <p class="legal">Цены не являются публичной офертой.</p>
+      <div class="footer__replay"><a class="btn btn--line" href="#start">Посмотреть анимацию ещё раз</a></div>
+    </footer>
+  </section>
+</main>
+
+<div class="dock"><a class="btn" href="https://2gis.ru/tyumen/firm/70000001105146317?m=65.585515%2C57.157473%2F16">Открыть в 2ГИС</a></div>
+<dialog id="route-picker" hidden></dialog>
+</div>
+<script type="application/json" id="published-menu">{"branch":"central","revision":1,"menu":{"schema":1,"groups":{"coffee":[{"id":"cappuccino","name":"Капучино","look":"cappuccino","image":null,"hidden":false,"variants":[{"size":"250 мл","price":219},{"size":"350 мл","price":279},{"size":"410 мл","price":329}]},{"id":"flat","name":"Флэт уайт","look":"flat","image":null,"hidden":false,"variants":[{"size":"250 мл","price":269},{"size":"350 мл","price":319},{"size":"410 мл","price":389}]},{"id":"latte","name":"Латте","look":"latte","image":null,"hidden":false,"variants":[{"size":"350 мл","price":259},{"size":"410 мл","price":299}]},{"id":"mocha","name":"Мокачино","look":"mocha","image":null,"hidden":false,"variants":[{"size":"350 мл","price":329},{"size":"410 мл","price":389}]},{"id":"espresso","name":"Эспрессо","look":"espresso","image":null,"hidden":false,"variants":[{"size":"30 мл","price":179}]},{"id":"americano","name":"Американо","look":"americano","image":null,"hidden":false,"variants":[{"size":"250 мл","price":199},{"size":"350 мл","price":239}]},{"id":"filter","name":"Фильтр","look":"filter","image":null,"hidden":false,"variants":[{"size":"350 мл","price":249}]},{"id":"raf","name":"Раф классический","look":"raf","image":null,"hidden":false,"variants":[{"size":"350 мл","price":349},{"size":"410 мл","price":399}]},{"id":"cheeseRaf","name":"Раф сырный","look":"cheeseRaf","image":null,"hidden":false,"variants":[{"size":"350 мл","price":349}]},{"id":"halvaRaf","name":"Раф халва","look":"halvaRaf","image":null,"hidden":false,"variants":[{"size":"300 мл","price":349}]},{"id":"peanutRaf","name":"Раф арахисовый","look":"peanutRaf","image":null,"hidden":false,"variants":[{"size":"350 мл","price":349}]}],"tea":[{"id":"cocoa","name":"Какао","look":"cocoa","image":null,"hidden":false,"variants":[{"size":"350 мл","price":259},{"size":"410 мл","price":299}]},{"id":"black","name":"Чай чёрный","look":"black","image":null,"hidden":false,"variants":[{"size":"410 мл","price":199}]},{"id":"green","name":"Чай зелёный","look":"green","image":null,"hidden":false,"variants":[{"size":"410 мл","price":219}]},{"id":"orange","name":"Чай апельсиновый","look":"orange","image":null,"hidden":false,"variants":[{"size":"410 мл","price":229}]},{"id":"buckthorn","name":"Чай облепиховый","look":"buckthorn","image":null,"hidden":false,"variants":[{"size":"410 мл","price":269}]},{"id":"berry","name":"Чай ягодный","look":"berry","image":null,"hidden":false,"variants":[{"size":"410 мл","price":269}]},{"id":"raspberry","name":"Чай малиновый","look":"raspberry","image":null,"hidden":false,"variants":[{"size":"410 мл","price":339}]}],"juice":[{"id":"shake","name":"Молочный коктейль","look":"shake","image":null,"hidden":false,"variants":[{"size":"410 мл","price":399}]},{"id":"orangeJuice","name":"Сок апельсиновый","look":"orangeJuice","image":null,"hidden":false,"variants":[{"size":"200 мл","price":349}]},{"id":"grapefruitJuice","name":"Сок грейпфрутовый","look":"grapefruitJuice","image":null,"hidden":false,"variants":[{"size":"200 мл","price":359}]}],"cold":[{"id":"bumble","name":"Бамбл апельсиновый","look":"bumble","image":null,"hidden":false,"variants":[{"size":"400 мл","price":379}]},{"id":"cherryBumble","name":"Бамбл вишнёвый","look":"cherryBumble","image":null,"hidden":false,"variants":[{"size":"400 мл","price":379}]},{"id":"iceLatte","name":"Айс латте","look":"iceLatte","image":null,"hidden":false,"variants":[{"size":"400 мл","price":319}]},{"id":"iceCap","name":"Айс капучино","look":"iceCap","image":null,"hidden":false,"variants":[{"size":"400 мл","price":329}]},{"id":"tonic","name":"Эспрессо-тоник","look":"tonic","image":null,"hidden":false,"variants":[{"size":"400 мл","price":289}]},{"id":"lemCitrus","name":"Лимонад цитрусовый","look":"lemCitrus","image":null,"hidden":false,"variants":[{"size":"400 мл","price":229}]},{"id":"lemBerry","name":"Лимонад ягодный","look":"lemBerry","image":null,"hidden":false,"variants":[{"size":"400 мл","price":269}]},{"id":"lemMint","name":"Лимонад мятный","look":"lemMint","image":null,"hidden":false,"variants":[{"size":"400 мл","price":229}]}],"food":[{"id":"food-1","name":"Сырники","look":null,"image":null,"hidden":false,"variants":[{"size":"","price":299}]},{"id":"food-2","name":"Киш с курицей и сыром","look":null,"image":null,"hidden":false,"variants":[{"size":"","price":259}]},{"id":"food-3","name":"Круассан, ветчина и сыр","look":null,"image":null,"hidden":false,"variants":[{"size":"","price":189}]},{"id":"food-4","name":"Круассан миндальный","look":null,"image":null,"hidden":false,"variants":[{"size":"","price":169}]},{"id":"food-5","name":"Круассан","look":null,"image":null,"hidden":false,"variants":[{"size":"","price":119}]}],"desserts":[{"id":"desserts-1","name":"Трубочка со сгущёнкой","look":null,"image":null,"hidden":false,"variants":[{"size":"","price":null}]},{"id":"desserts-2","name":"Трубочка без начинки","look":null,"image":null,"hidden":false,"variants":[{"size":"","price":null}]},{"id":"desserts-3","name":"Медовик","look":null,"image":null,"hidden":false,"variants":[{"size":"","price":null}]},{"id":"desserts-4","name":"Чизкейк классический «Нью-Йорк»","look":null,"image":"assets/cheesecake-new-york.webp","hidden":false,"variants":[{"size":"","price":null}]},{"id":"desserts-5","name":"Чизкейк карамельный с арахисом","look":null,"image":"assets/cheesecake-peanut.webp","hidden":false,"variants":[{"size":"","price":null}]},{"id":"desserts-6","name":"Макарун","look":null,"image":null,"hidden":false,"variants":[{"size":"","price":null}]}]}}}</script>
+<script src="app.js" defer onerror="document.documentElement.classList.remove('scene-starting')"></script>
+</body>
+</html>

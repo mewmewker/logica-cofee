@@ -2,105 +2,32 @@ import { createScene } from './scene.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-// Для каждой позиции указаны пары [объём в мл, цена в ₽].
-// Объёмы и цены основных разделов взяты с фотографии, холодные напитки — из 2ГИС.
-const menu = {
-  coffee: [
-    ['cappuccino', 'Капучино', [[250, 219], [350, 279], [410, 329]]],
-    ['flat', 'Флэт уайт', [[250, 269], [350, 319], [410, 389]]],
-    ['latte', 'Латте', [[350, 259], [410, 299]]],
-    ['mocha', 'Мокачино', [[350, 329], [410, 389]]],
-    ['espresso', 'Эспрессо', [[30, 179]]],
-    ['americano', 'Американо', [[250, 199], [350, 239]]],
-    ['filter', 'Фильтр', [[350, 249]]],
-    ['raf', 'Раф классический', [[350, 349], [410, 399]]],
-    ['cheeseRaf', 'Раф сырный', [[350, 349]]],
-    ['halvaRaf', 'Раф халва', [[300, 349]]],
-    ['peanutRaf', 'Раф арахисовый', [[350, 349]]],
-  ],
-  tea: [
-    ['cocoa', 'Какао', [[350, 259], [410, 299]]],
-    ['black', 'Чай чёрный', [[410, 199]]],
-    ['green', 'Чай зелёный', [[410, 219]]],
-    ['orange', 'Чай апельсиновый', [[410, 229]]],
-    ['buckthorn', 'Чай облепиховый', [[410, 269]]],
-    ['berry', 'Чай ягодный', [[410, 269]]],
-    ['raspberry', 'Чай малиновый', [[410, 339]]],
-  ],
-  juice: [
-    ['shake', 'Молочный коктейль', [[410, 399]]],
-    ['orangeJuice', 'Сок апельсиновый', [[200, 349]]],
-    ['grapefruitJuice', 'Сок грейпфрутовый', [[200, 359]]],
-  ],
-  cold: [
-    ['bumble', 'Бамбл апельсиновый', [[400, 379]]],
-    ['cherryBumble', 'Бамбл вишнёвый', [[400, 379]]],
-    ['iceLatte', 'Айс латте', [[400, 319]]],
-    ['iceCap', 'Айс капучино', [[400, 329]]],
-    ['tonic', 'Эспрессо-тоник', [[400, 289]]],
-    ['lemCitrus', 'Лимонад цитрусовый', [[400, 229]]],
-    ['lemBerry', 'Лимонад ягодный', [[400, 269]]],
-    ['lemMint', 'Лимонад мятный', [[400, 229]]],
-  ],
-};
-
-let scene = null, picked = 'cappuccino', pickedVolume = 350;
-const volume = ml => `${ml} мл`;
-const rubles = price => `${price} ₽`;
-function pick(btn, look, name, ml, price) {
-  $$('.drink').forEach(b => b.setAttribute('aria-pressed', b === btn));
-  $('[data-now-name]').textContent = ml === null ? name : `${name}, ${volume(ml)}`;
-  $('[data-now-price]').textContent = rubles(price);
-  picked = look;
-  pickedVolume = ml;
-  scene?.pour(look, ml);
+import {validateSnapshot} from '../menu/snapshot.mjs';
+import {rubles} from '../menu/menu-schema.mjs';
+import { renderItem } from '../menu/menu-view.mjs';
+let snapshot;
+try { snapshot=validateSnapshot(JSON.parse(document.getElementById('published-menu').textContent),document.body.dataset.branch); } catch {
+  snapshot={menu:{groups:{coffee:[],tea:[],juice:[],cold:[],food:[],desserts:[]}},revision:0};
+  const note=document.querySelector('[data-menu-status]');note.hidden=false;note.textContent='Меню временно недоступно. Уточните наличие и цены в кофейне.';
 }
-for (const [group, items] of Object.entries(menu)) items.forEach(([id, name, variants]) => {
-  const li = document.createElement('li');
-  const multiple = variants.length > 1;
-  const initialIndex = id === 'cappuccino' ? variants.findIndex(([ml]) => ml === 350) : 0;
-  const [initialMl, initialPrice] = variants[initialIndex];
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'drink';
-  button.setAttribute('aria-pressed', id === 'cappuccino');
-  const size = !multiple && initialMl !== null ? ` <small>${volume(initialMl)}</small>` : '';
-  button.innerHTML = `<span class="drink__label">${name}${size}</span><span>${rubles(initialPrice)}</span>`;
-  if (multiple) {
-    li.className = 'drink-card';
-    const sizes = document.createElement('div');
-    sizes.className = 'drink-sizes';
-    sizes.setAttribute('role', 'group');
-    sizes.setAttribute('aria-label', `Объём: ${name}`);
-    sizes.style.setProperty('--sizes', variants.length);
-    let active = initialIndex;
-    sizes.style.setProperty('--size-index', active);
-    button.addEventListener('click', () => pick(button, id, name, ...variants[active]));
-    const controls = variants.map(([ml, price], index) => {
-      const option = document.createElement('button');
-      option.type = 'button';
-      option.textContent = volume(ml);
-      option.setAttribute('aria-label', `${volume(ml)}, ${rubles(price)}`);
-      option.setAttribute('aria-pressed', index === active);
-      option.addEventListener('click', () => {
-        controls[active].setAttribute('aria-pressed', 'false');
-        active = index;
-        option.setAttribute('aria-pressed', 'true');
-        sizes.style.setProperty('--size-index', index);
-        button.lastElementChild.textContent = rubles(price);
-        pick(button, id, name, ml, price);
-      });
-      return option;
-    });
-    sizes.append(...controls);
-    li.append(button, sizes);
-  } else {
-    button.addEventListener('click', () => pick(button, id, name, initialMl, initialPrice));
-    li.append(button);
-  }
-  $(`[data-list=${group}]`).append(li);
-});
-
+const menu=snapshot.menu;
+if(snapshot.revision>1)document.querySelector('.branch-menu-note:not([data-menu-status])')?.setAttribute('hidden','');
+let scene = null, picked = 'cappuccino', pickedVolume = 350;
+function pick(btn,item,variant){
+  $$('.drink').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  $('[data-now-name]').textContent=`${item.name}, ${variant.size}`;
+  $('[data-now-price]').textContent=rubles(variant.price);
+  picked=item.look;pickedVolume=parseInt(variant.size);scene?.pour(picked,pickedVolume);
+}
+for(const [group,items] of Object.entries(menu.groups)){
+ const list=$(`[data-list="${group}"]`);list.replaceChildren();
+ for(const item of items.filter(i=>!i.hidden))list.append(renderItem(group,item,pick,''));
+ if(!list.children.length){const li=document.createElement('li');li.textContent='Пока нет позиций';list.append(li);}
+}
+const cap=menu.groups.coffee.find(i=>i.id==='cappuccino'&&!i.hidden);
+const capVariant=cap?.variants.find(v=>v.size==='350 мл')??cap?.variants[0];
+if(capVariant) $('[data-process-offer]').textContent=`${cap.name} ${capVariant.size}, ${rubles(capVariant.price)}. Можно забирать.`;
+else $('[data-process-offer]').textContent='Напиток готов. Можно забирать.';
 const showTab = name => {
   $$('[data-tab]').forEach(t => t.setAttribute('aria-pressed', t.dataset.tab === name));
   const cold = name === 'cold';
@@ -111,9 +38,10 @@ const showTab = name => {
 $$('[data-tab], [data-desktop-tab]').forEach(t => t.addEventListener('click', () => {
   const group = t.dataset.tab ?? t.dataset.desktopTab;
   showTab(group);
-  $(`[data-list=${group}] .drink`).click();
+  $(`[data-list=${group}] .drink`)?.click();
 }));
 showTab('coffee');
+const initial=$('[data-list=coffee] .drink')??$('.drink');if(initial)initial.click();else{$('[data-now-name]').textContent='Напитков пока нет';$('[data-now-price]').textContent='';}
 
 const routes = $('#route-picker');
 if (typeof routes.showModal === 'function') {
